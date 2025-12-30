@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Implantação TotalPass</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111111;
+            color: white;
+        }
+        
+        /* Scrollbar Personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1F1F1F; }
+        ::-webkit-scrollbar-thumb { background: #4ADE80; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3ecf72; }
+
+        .tp-green { color: #4ADE80; }
+        .bg-tp-green { background-color: #4ADE80; color: black; }
+        .border-tp-green { border-color: #4ADE80; }
+
+        /* Animação de Fade */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilo do Balão de Fala */
+        .bubble-arrow {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -10px;
+            border-width: 10px;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+        }
+        @media (min-width: 768px) {
+            .bubble-arrow {
+                top: 50%;
+                left: -20px;
+                margin-top: -10px;
+                margin-left: 0;
+                border-color: transparent white transparent transparent;
+                border-width: 10px 20px 10px 0;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-[#1F1F1F] border-b border-gray-800 p-4 sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="text-2xl md:text-3xl font-bold tracking-tighter italic select-none">
+                    <span class="text-white">TOTAL</span><span class="tp-green">PASS</span>
+                </div>
+            </div>
+            <div class="text-sm text-gray-400 hidden md:block font-medium">
+                Material de Apoio Pós-Webinar
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="container mx-auto p-6 md:p-12 flex flex-col md:flex-row items-center justify-center gap-8">
+        <!-- Avatar / Boneca Fitness -->
+        <div class="relative group flex-shrink-0">
+            <!-- Container do Mascote -->
+            <div class="w-48 h-48 md:w-56 md:h-56 bg-white rounded-full flex items-center justify-center border-4 border-[#4ADE80] shadow-[0_0_30px_rgba(74,222,128,0.4)] transition-transform transform group-hover:scale-105 overflow-hidden relative z-10">
+                <!-- 
+                    AQUI ESTÁ A "FÓRMULA" (CÓDIGO) DO MASCOTE:
+                    Certifique-se de salvar sua imagem como "mascote.png" na mesma pasta.
+                -->
+                <img 
+                    src="mascote.png" 
+                    alt="Mascote Fitness" 
+                    class="w-full h-full object-cover"
+                    onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'flex flex-col items-center justify-center h-full text-black p-2 text-center text-xs\'><span>⚠️ Imagem não encontrada</span><span class=\'mt-1 text-gray-500\'>Renomeie para <b>mascote.png</b></span></div>';"
+                >
+            </div>
+            <div class="absolute -bottom-3 -right-2 bg-[#4ADE80] text-black text-sm font-bold px-4 py-1 rounded-full shadow-lg z-20">
+                Suporte RH
+            </div>
+        </div>
+
+        <!-- Balão de Fala -->
+        <div class="relative bg-white text-black p-6 rounded-2xl max-w-2xl text-lg shadow-xl border-l-8 border-[#4ADE80]">
+            <div class="bubble-arrow"></div>
+            <p class="font-bold text-xl mb-2">Oieee, tudo bem? 😊</p>
+            <p class="leading-relaxed text-gray-800">
+                Fiquei muito feliz com a sua participação no Webinar! Preparei este material com muito carinho para te ajudar nesse processo. Aqui você vai encontrar as <strong>principais dúvidas e respostas</strong> para facilitar seu dia a dia.
+            </p>
+            <p class="mt-3 font-bold text-sm text-gray-600 flex items-center gap-2">
+                <i data-lucide="arrow-down" class="w-4 h-4 animate-bounce"></i>
+                Selecione um tópico abaixo para começar
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 flex-grow flex flex-col md:flex-row gap-6 mb-12">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-1/3 lg:w-1/4 flex flex-col gap-3">
+            <h2 class="text-[#4ADE80] font-bold uppercase text-xs tracking-widest mb-2 px-2">Menu de Acesso Rápido</h2>
+            
+            <button onclick="openTab('primeiro_acesso')" class="nav-btn group p-4 rounded-lg text-left flex items-center gap-3 transition-all duration-300 bg-[#1F1F1F] hover:bg-[#2A2A2A] border-l-4 border-transparent hover:border-[#4ADE80]">
+                <i data-lucide="laptop" class="text-gray-400 group-hover:text-[#4ADE80]"></i>
+                <span class="font-semibold text-gray-300 group-hover:text-white">Primeiro Acesso & Login</span>
+            </button>
+
+            <button onclick="openTab('portal_rh')" class="nav-btn group p-4 rounded-lg text-left flex items-center gap-3 transition-all duration-300 bg-[#1F1F1F] hover:bg-[#2A2A2A] border-l-4 border-transparent hover:border-[#4ADE80]">
+                <i data-lucide="layout-template" class="text-gray-400 group-hover:text-[#4ADE80]"></i>
+                <span class="font-semibold text-gray-300 group-hover:text-white">Portal do RH</span>
+            </button>
+
+            <button onclick="openTab('cadastro')" class="nav-btn group p-4 rounded-lg text-left flex items-center gap-3 transition-all duration-300 bg-[#1F1F1F] hover:bg-[#2A2A2A] border-l-4 border-transparent hover:border-[#4ADE80]">
+                <i data-lucide="users" class="text-gray-400 group-hover:text-[#4ADE80]"></i>
+                <span class="font-semibold text-gray-300 group-hover:text-white">Cadastro dos Colaboradores</span>
+            </button>
+
+            <button onclick="openTab('dependentes')" class="nav-btn group p-4 rounded-lg text-left flex items-center gap-3 transition-all duration-300 bg-[#1F1F1F] hover:bg-[#2A2A2A] border-l-4 border-transparent hover:border-[#4ADE80]">
+                <i data-lucide="heart-handshake" class="text-gray-400 group-hover:text-[#4ADE80]"></i>
+                <span class="font-semibold text-gray-300 group-hover:text-white">Dependentes</span>
+            </button>
+
+            <button onclick="openTab('desconto')" class="nav-btn group p-4 rounded-lg text-left flex items-center gap-3 transition-all duration-300 bg-[#1F1F1F] hover:bg-[#2A2A2A] border-l-4 border-transparent hover:border-[#4ADE80]">
+                <i data-lucide="file-text" class="text-gray-400 group-hover:text-[#4ADE80]"></i>
+                <span class="font-semibold text-gray-300 group-hover:text-white">Desconto em Folha</span>
+            </button>
+
+            <button onclick="openTab('faturas')" class="nav-btn group p-4 rounded-lg text-left flex items-center gap-3 transition-all duration-300 bg-[#1F1F1F] hover:bg-[#2A2A2A] border-l-4 border-transparent hover:border-[#4ADE80]">
+                <i data-lucide="dollar-sign" class="text-gray-400 group-hover:text-[#4ADE80]"></i>
+                <span class="font-semibold text-gray-300 group-hover:text-white">Faturas e Finanças</span>
+            </button>
+
+            <button onclick="openTab('upgrade')" class="nav-btn group p-4 rounded-lg text-left flex items-center gap-3 transition-all duration-300 bg-[#1F1F1F] hover:bg-[#2A2A2A] border-l-4 border-transparent hover:border-[#4ADE80]">
+                <i data-lucide="trending-up" class="text-gray-400 group-hover:text-[#4ADE80]"></i>
+                <span class="font-semibold text-gray-300 group-hover:text-white">Upgrade de Vidas</span>
+            </button>
+
+            <button onclick="openTab('colaboradores')" class="nav-btn group p-4 rounded-lg text-left flex items-center gap-3 transition-all duration-300 bg-[#1F1F1F] hover:bg-[#2A2A2A] border-l-4 border-transparent hover:border-[#4ADE80]">
+                <i data-lucide="smartphone" class="text-gray-400 group-hover:text-[#4ADE80]"></i>
+                <span class="font-semibold text-gray-300 group-hover:text-white">Colaboradores (App)</span>
+            </button>
+
+            <button onclick="openTab('parceiros')" class="nav-btn group p-4 rounded-lg text-left flex items-center gap-3 transition-all duration-300 bg-[#1F1F1F] hover:bg-[#2A2A2A] border-l-4 border-transparent hover:border-[#4ADE80]">
+                <i data-lucide="wifi" class="text-gray-400 group-hover:text-[#4ADE80]"></i>
+                <span class="font-semibold text-gray-300 group-hover:text-white">Parceiros e Planos</span>
+            </button>
+
+            <button onclick="openTab('suporte')" class="nav-btn group p-4 rounded-lg text-left flex items-center gap-3 transition-all duration-300 bg-[#1F1F1F] hover:bg-[#2A2A2A] border-l-4 border-transparent hover:border-[#4ADE80]">
+                <i data-lucide="headset" class="text-gray-400 group-hover:text-[#4ADE80]"></i>
+                <span class="font-semibold text-gray-300 group-hover:text-white">Canais de Suporte</span>
+            </button>
+        </aside>
+
+        <!-- Content Area -->
+        <section id="content-display" class="w-full md:w-2/3 lg:w-3/4 bg-[#181818] p-6 md:p-8 rounded-xl border border-gray-800 min-h-[500px] shadow-2xl relative">
+            
+            <!-- Default Welcome Message -->
+            <div id="welcome-message" class="h-full flex flex-col items-center justify-center text-center text-gray-500 py-20">
+                <i data-lucide="arrow-left" class="w-16 h-16 mb-4 text-[#4ADE80] opacity-50 hidden md:block animate-bounce"></i>
+                <i data-lucide="arrow-up" class="w-16 h-16 mb-4 text-[#4ADE80] opacity-50 md:hidden animate-bounce"></i>
+                <h3 class="text-2xl text-white font-bold mb-2">Comece por aqui!</h3>
+                <p class="max-w-xs mx-auto">Clique em um dos tópicos do menu para visualizar as informações detalhadas.</p>
+            </div>
+
+            <!-- TABS CONTENT -->
+
+            <!-- 1. Primeiro Acesso -->
+            <div id="primeiro_acesso" class="tab-content space-y-6">
+                <!-- (Conteúdo mantido conforme versão anterior) -->
+                <div class="border-b border-gray-800 pb-4 mb-4 flex items-center gap-3">
+                    <i data-lucide="laptop" class="text-[#4ADE80] w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold text-[#4ADE80]">Primeiro Acesso & Login</h2>
+                </div>
+                <p class="text-gray-400 text-sm mb-4">Escolha abaixo o tema que corresponde à sua dúvida e clique para ver a explicação completa. Preparei tudo para facilitar seu dia a dia! 👇</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button onclick="showSubTab('pa-acesso')" class="subtab-btn bg-[#4ADE80] text-black px-4 py-2 rounded-full text-sm font-bold">O Primeiro Acesso</button>
+                    <button onclick="showSubTab('pa-erro')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Erro 422 ou Captcha?</button>
+                    <button onclick="showSubTab('pa-admin')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Adicionar/Remover Admin</button>
+                </div>
+                <!-- Conteúdo das sub-abas de Primeiro Acesso (igual anterior) -->
+                <div id="subtab-pa-acesso" class="subtab-content space-y-4">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg border-l-4 border-[#4ADE80] shadow-lg">
+                        <h3 class="text-xl font-bold mb-4 text-white flex items-center gap-2">📧 O Primeiro Acesso</h3>
+                        <p class="mb-4 text-gray-300">Você deve ter recebido um e-mail de ativação. O processo é simples:</p>
+                        <ol class="space-y-3 text-gray-300">
+                            <li class="flex flex-col gap-2">
+                                <div class="flex items-start gap-3">
+                                    <span class="bg-[#4ADE80] text-black w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs mt-0.5">1</span>
+                                    <span>Clique em "Concluir login" no e-mail.</span>
+                                </div>
+                                <div class="ml-9">
+                                    <img src="email_exemplo.png" alt="Exemplo do E-mail" class="rounded-lg border border-gray-700 shadow-md max-w-full h-auto w-64" onerror="this.style.display='none'">
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3"><span class="bg-[#4ADE80] text-black w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs mt-0.5">2</span> <span>Informe seu nome completo.</span></li>
+                            <li class="flex items-start gap-3"><span class="bg-[#4ADE80] text-black w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs mt-0.5">3</span> <span>Crie uma senha segura.</span></li>
+                            <li class="flex items-start gap-3"><span class="bg-[#4ADE80] text-black w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs mt-0.5">4</span> <span>Clique em "Salvar Cadastro".</span></li>
+                        </ol>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-sm text-gray-400">🚫 <em>Não recebeu o link? Verifique o Spam ou solicite um novo convite: <strong>customerservice@totalpass.com.br</strong></em></p>
+                        </div>
+                    </div>
+                </div>
+                <div id="subtab-pa-erro" class="subtab-content hidden space-y-4">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg border border-gray-700 shadow-md">
+                        <h4 class="text-lg font-bold text-[#4ADE80] mb-4 flex items-center gap-2"><i data-lucide="shield-alert"></i> Erro 422 ou Captcha?</h4>
+                        <p class="text-gray-300 text-sm mb-6 leading-relaxed">Em algumas tentativas de login no Portal do RH, podem aparecer erros como: <strong>"Erro código 422"</strong> ou <strong>"Erro de validação de Captcha"</strong>.<br><br>Geralmente, isso indica um bloqueio de segurança que está diretamente relacionado à política de navegadores da sua empresa. Siga o passo a passo abaixo para resolver!</p>
+                        <div class="mb-6">
+                            <strong class="text-white block mb-3 text-base">✅ Solução Rápida (Passo a Passo)</strong>
+                            <ol class="space-y-3 text-sm text-gray-300">
+                                <li class="flex gap-3"><span class="bg-[#4ADE80] text-black w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">1</span> <span>Acesse um <strong>navegador diferente</strong> do que você costuma usar.</span></li>
+                                <li class="flex gap-3"><span class="bg-[#4ADE80] text-black w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">2</span> <span>Digite seu e-mail e senha e faça o login.</span></li>
+                                <li class="flex gap-3"><span class="bg-[#4ADE80] text-black w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">3</span> <span>Valide o Captcha.</span></li>
+                                <li class="flex gap-3"><span class="bg-[#4ADE80] text-black w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">4</span> <span>Verifique seu e-mail para o código de validação em dois fatores.</span></li>
+                                <li class="flex gap-3"><span class="bg-[#4ADE80] text-black w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">5</span> <span><strong>Atenção:</strong> Se o link do código de validação abrir em outro navegador, copie o link e cole-o no mesmo navegador onde você iniciou o login.</span></li>
+                            </ol>
+                            <p class="text-green-400 text-sm font-bold mt-4">Pronto! O acesso será concluído.</p>
+                        </div>
+                        <div class="mb-6">
+                            <strong class="text-white block mb-3 text-base">💻 Solução com TI (Lista de Desbloqueio)</strong>
+                            <p class="text-sm text-gray-400 mb-2">Solicite a limpeza de cache/cookies e o desbloqueio destes links:</p>
+                            <div class="bg-black p-4 rounded border border-gray-800 font-mono text-xs text-[#4ADE80] space-y-1 overflow-x-auto select-all">
+                                <p>https://06570c00f4f2.fe8c2530.sa-east-1.token.awswaf.com/06570c00f4f2/*</p>
+                                <p>https://06570c00f4f2.fe8c2530.sa-east-1.captcha.awswaf.com/06570c00f4f2/*</p>
+                                <p>https://06570c00f4f2.fe8c2530.sa-east-1.*</p>
+                                <p>https://hr.totalpass.com</p>
+                                <p>https://click.info.totalpass.com</p>
+                            </div>
+                        </div>
+                        <div class="border-t border-gray-700 pt-4">
+                            <p class="text-sm text-gray-300 mb-2">Se mesmo após realizar a Solução Rápida e os ajustes com o TI (limpeza e desbloqueio), o problema persistir:</p>
+                            <ul class="text-sm text-gray-400 list-disc list-inside space-y-2">
+                                <li>Entre em contato com o nosso suporte em <strong><a href="mailto:customerservice@totalpass.com.br" class="text-[#4ADE80] hover:underline">customerservice@totalpass.com.br</a></strong>.</li>
+                                <li>É essencial anexar uma evidência de que o TI já realizou todos os ajustes necessários.</li>
+                                <li>Com essa evidência, abriremos um chamado interno de prioridade para análise detalhada do seu caso.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div id="subtab-pa-admin" class="subtab-content hidden space-y-4">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg border-l-4 border-yellow-500 shadow-lg">
+                        <h3 class="text-xl font-bold mb-4 text-white flex items-center gap-2"><i data-lucide="lock" class="w-6 h-6"></i> Segurança em Primeiro Lugar!</h3>
+                        <p class="text-gray-300 mb-4">Quando o assunto é o acesso aos dados da empresa, a segurança vem em primeiro lugar! 🛡️<br><br>Por isso, o gerenciamento de perfis administrativos não fica aberto diretamente no Portal do RH. Esse controle é feito exclusivamente pela nossa equipe interna.</p>
+                        <div class="bg-black/30 p-5 rounded-lg border border-gray-700">
+                            <strong class="text-[#4ADE80] block mb-3 text-lg">Passo a Passo para Solicitar:</strong>
+                            <ol class="space-y-4 text-sm text-gray-300">
+                                <li class="flex gap-3"><span class="bg-[#4ADE80] text-black w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">1</span> <span>Entre em contato diretamente com o nosso Suporte via e-mail.</span></li>
+                                <li class="flex gap-3"><span class="bg-[#4ADE80] text-black w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">2</span> <span>Informe o e-mail corporativo da pessoa que deve ser adicionada (ou removida).</span></li>
+                                <li class="flex gap-3"><span class="bg-[#4ADE80] text-black w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">3</span> <span>Nossa equipe fará a configuração e enviará um convite de acesso oficial para o novo administrador.</span></li>
+                            </ol>
+                        </div>
+                        <p class="text-sm text-gray-400 mt-4 italic border-t border-gray-700 pt-3">É um processo um pouquinho mais burocrático, mas é para garantir a proteção total das informações da sua empresa! 🔒</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Portal RH -->
+            <div id="portal_rh" class="tab-content space-y-6">
+                <!-- (Conteúdo mantido conforme versão anterior) -->
+                <div class="border-b border-gray-800 pb-4 mb-4 flex items-center gap-3">
+                    <i data-lucide="layout-template" class="text-[#4ADE80] w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold text-[#4ADE80]">Portal do RH</h2>
+                </div>
+                <p class="text-gray-400 text-sm mb-4">Escolha abaixo o tema que corresponde à sua dúvida e clique para ver a explicação completa. Preparei tudo para facilitar seu dia a dia! 👇</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button onclick="showSubTab('prh-visao')" class="subtab-btn bg-[#4ADE80] text-black px-4 py-2 rounded-full text-sm font-bold">Visão Geral</button>
+                    <button onclick="showSubTab('prh-relatorios')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Relatórios e Exportação</button>
+                </div>
+                <div id="subtab-prh-visao" class="subtab-content space-y-8">
+                    <div class="mb-6">
+                        <img src="portal_view.png" alt="Visualização do Portal do RH" class="w-full h-auto rounded-lg shadow-lg border border-gray-700" onerror="this.style.display='none'">
+                    </div>
+                    <p class="text-gray-300">Ao logar, você verá seu painel de comando. Entenda cada aba:</p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-[#1F1F1F] p-4 rounded-lg border border-gray-800"><h4 class="font-bold text-[#4ADE80] mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Início</h4><p class="text-sm text-gray-400">Atalhos e termômetro de uso (Ex: 0/10). O número da direita é a quantidade contratada (ex: 10), e o da esquerda (que inicia zerado) é o contador de usuários que estão se cadastrando no aplicativo.</p></div>
+                        <div class="bg-[#1F1F1F] p-4 rounded-lg border border-gray-800"><h4 class="font-bold text-[#4ADE80] mb-2 flex items-center gap-2"><i data-lucide="trending-up" class="w-4 h-4"></i> Dados de Uso</h4><p class="text-sm text-gray-400">Quer ver o benefício bombar? É aqui que você acompanha tudo: quantas pessoas ativaram o plano e a frequência de uso nas academias. É o seu placar! 📊</p></div>
+                        <div class="bg-[#1F1F1F] p-4 rounded-lg border border-gray-800"><h4 class="font-bold text-[#4ADE80] mb-2 flex items-center gap-2"><i data-lucide="archive" class="w-4 h-4"></i> Solicitações</h4><p class="text-sm text-gray-400">Essa aba é coisa do passado! Ela era usada no modelo antigo. Pode relaxar, porque com o nosso processo de Subida de Base, você nunca vai precisar usar ela. 😉</p></div>
+                        <div class="bg-[#1F1F1F] p-4 rounded-lg border border-gray-800"><h4 class="font-bold text-[#4ADE80] mb-2 flex items-center gap-2"><i data-lucide="users" class="w-4 h-4"></i> Atualizar Base</h4><p class="text-sm text-gray-400">É o seu ponto de encontro! Uma das abas mais importantes, onde você mantém a lista de colaboradores elegíveis sempre atualizada, subindo a base via planilha.</p></div>
+                        <div class="bg-[#1F1F1F] p-4 rounded-lg border border-gray-800"><h4 class="font-bold text-[#4ADE80] mb-2 flex items-center gap-2"><i data-lucide="user" class="w-4 h-4"></i> Beneficiários</h4><p class="text-sm text-gray-400">Aqui estão todos que já se cadastraram. Dá pra ver plano, pagamento e exportar tudo. Dá para adicionar colaboradores manualmente (recomendado no máximo 1 ou 2), dê preferência para adicionar via planilha.</p></div>
+                        <div class="bg-[#1F1F1F] p-4 rounded-lg border border-gray-800"><h4 class="font-bold text-[#4ADE80] mb-2 flex items-center gap-2"><i data-lucide="dollar-sign" class="w-4 h-4"></i> Faturas</h4><ul class="text-sm text-gray-400 space-y-2 list-disc list-inside"><li><strong>Fee:</strong> Esquece ela! É para quem paga direto para nós. Como vocês pagam para o parceiro, essa aba fica de enfeite. 😅</li><li><strong>Coparticipação:</strong> Essa sim! Se ativar o Desconto em Folha, os boletos de repasse aparecem aqui.</li></ul></div>
+                        <div class="bg-[#1F1F1F] p-4 rounded-lg border border-gray-800"><h4 class="font-bold text-[#4ADE80] mb-2 flex items-center gap-2"><i data-lucide="megaphone" class="w-4 h-4"></i> Divulgação</h4><p class="text-sm text-gray-400">Material fresquinho! Encontre aqui várias peças de comunicação prontas para você soltar a notícia do benefício para os colaboradores.</p></div>
+                        <div class="bg-[#1F1F1F] p-4 rounded-lg border border-gray-800"><h4 class="font-bold text-[#4ADE80] mb-2 flex items-center gap-2"><i data-lucide="help-circle" class="w-4 h-4"></i> Ajuda</h4><p class="text-sm text-gray-400">O nome já diz! Tem as respostas para aquelas dúvidas clássicas que podem surgir durante a nossa parceria.</p></div>
+                    </div>
+                </div>
+                <div id="subtab-prh-relatorios" class="subtab-content hidden space-y-6">
+                    <div class="bg-[#1F1F1F] p-5 rounded-lg border border-gray-700 space-y-6">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2 mb-3"><i data-lucide="file-down" class="text-[#4ADE80]"></i> Como exporto a relação de colaboradores ativos?</h4>
+                            <p class="text-sm text-gray-400 mb-4">Quer acompanhar de perto quem já se cadastrou ou está com o plano ativo? É supersimples tirar esse relatório direto pelo portal! 👇</p>
+                            <ol class="list-decimal list-inside text-sm text-gray-300 space-y-2">
+                                <li>Acesse o <strong>Portal do RH</strong>.</li>
+                                <li>No menu à esquerda, clique na aba <strong>Beneficiários</strong>.</li>
+                                <li>Clique no botão <strong>Exportar</strong>.</li>
+                                <li>Aplique os seguintes filtros: <strong>Titulares</strong> (ou dependentes), <strong>XLSX</strong>, <strong>Empresa</strong> e <strong>Ativo/Cadastrado</strong>.</li>
+                                <li>Clique em <strong>Iniciar exportação</strong> e, em seguida, faça o <strong>Download</strong>.</li>
+                            </ol>
+                            <p class="text-[#4ADE80] font-bold text-sm mt-4">Prontinho! 📊 A planilha com a relação completa estará em suas mãos.</p>
+                            <div class="mt-4"><img src="Screenshot_3.png" alt="Exemplo Exportar Beneficiários" class="rounded-lg border border-gray-600 shadow-md w-full max-w-2xl h-auto" onerror="this.style.display='none'"></div>
+                        </div>
+                        <hr class="border-gray-700">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2 mb-3"><i data-lucide="list" class="text-[#4ADE80]"></i> Consigo puxar uma relação de todos os elegíveis?</h4>
+                            <div class="bg-blue-900/20 border border-blue-500/30 p-4 rounded-lg">
+                                <p class="text-sm text-blue-200 mb-2">A exportação direta da lista completa de elegíveis não está disponível, visando a segurança dos dados e o cumprimento da <strong>LGPD</strong>. 🔒</p>
+                                <div class="mt-3">
+                                    <strong class="text-blue-100 block mb-1">Mas tenho uma dica! 💡</strong>
+                                    <p class="text-sm text-blue-200">Você consegue conferir exatamente o que foi enviado nas suas últimas importações. Para visualizar os CPFs que você incluiu na base, faça o seguinte caminho:</p>
+                                    <p class="text-sm text-white font-mono mt-2 bg-black/30 p-2 rounded">Vá em Atualizar Base > Acompanhar Status > Revisar Relatório (selecione a data mais recente).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Cadastro -->
+            <div id="cadastro" class="tab-content space-y-6">
+                <!-- (Conteúdo mantido conforme versão anterior) -->
+                <div class="border-b border-gray-800 pb-4 mb-4 flex items-center gap-3">
+                    <i data-lucide="users" class="text-[#4ADE80] w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold text-[#4ADE80]">Cadastro dos Colaboradores</h2>
+                </div>
+                <p class="text-gray-400 text-sm mb-4">Escolha abaixo o tema que corresponde à sua dúvida e clique para ver a explicação completa. Preparei tudo para facilitar seu dia a dia! 👇</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button onclick="showSubTab('planilha')" class="subtab-btn bg-[#4ADE80] text-black px-4 py-2 rounded-full text-sm font-bold">Atualizar via planilha</button>
+                    <button onclick="showSubTab('desligar')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Desligar um colaborador</button>
+                    <button onclick="showSubTab('cnpj')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">CNPJ não reconhece</button>
+                    <button onclick="showSubTab('nao-localizado')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Colaborador não localizado</button>
+                </div>
+                <div id="subtab-planilha" class="subtab-content space-y-4">
+                     <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg">
+                        <p class="text-gray-300 mb-6">Depois de acessar o Portal do RH, o próximo passo para liberar o benefício para o seu time é subir a base de colaboradores. É rápido e superimportante! Siga este passo a passo:</p>
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-start gap-3 bg-black p-4 rounded border border-gray-700"><div class="bg-[#4ADE80] text-black w-6 h-6 rounded flex items-center justify-center font-bold text-xs mt-0.5">1</div><div><strong class="text-[#4ADE80] block">Acesse o Portal do RH:</strong><ul class="space-y-1 mt-1 text-sm text-gray-400"><li><strong>1.1.</strong> Faça login normalmente com seu e-mail.</li><li><strong>1.2.</strong> No menu lateral esquerdo, clique em “Atualizar Base”.</li></ul></div></div>
+                            <div class="flex items-start gap-3 bg-black p-4 rounded border border-gray-700"><div class="bg-[#4ADE80] text-black w-6 h-6 rounded flex items-center justify-center font-bold text-xs mt-0.5">2</div><div><strong class="text-[#4ADE80] block">Baixe a planilha modelo (.XLSX):</strong><ul class="space-y-1 mt-1 text-sm text-gray-400"><li><strong>2.1.</strong> Ela estará disponível no Passo 1 da tela.</li></ul></div></div>
+                            <div class="flex items-start gap-3 bg-black p-4 rounded border border-gray-700"><div class="bg-[#4ADE80] text-black w-6 h-6 rounded flex items-center justify-center font-bold text-xs mt-0.5">3</div><div><strong class="text-[#4ADE80] block">Preencha a planilha com os dados CORRETOS:</strong><ul class="space-y-1 mt-1 text-sm text-gray-400"><li><strong>3.1.</strong> Informe apenas o CNPJ da empresa e os CPFs de todos os colaboradores.</li><li><strong>3.2.</strong> <strong>Atenção:</strong> A planilha deve ser preenchida somente nessas duas colunas.</li><li><strong>3.3.</strong> <strong>Evite:</strong> Não adicione nomes, e-mails ou qualquer outra informação.</li><li><strong>3.4.</strong> <strong>Não formate:</strong> Mantenha a planilha simples (sem negrito, cores, centralizações ou fórmulas), qualquer informação alterada (além da inserção do CNPJ e do CPF) poderá dar erro ao subir no Portal.</li></ul><div class="mt-4"><img src="Screenshot_1.png" alt="Exemplo da Planilha" class="rounded-lg border border-gray-600 shadow-md w-full max-w-2xl h-auto" onerror="this.style.display='none'"></div></div></div>
+                            <div class="flex items-start gap-3 bg-black p-4 rounded border border-gray-700"><div class="bg-[#4ADE80] text-black w-6 h-6 rounded flex items-center justify-center font-bold text-xs mt-0.5">4</div><div><strong class="text-[#4ADE80] block">Envie a planilha preenchida (Passo 2):</strong><ul class="space-y-1 mt-1 text-sm text-gray-400"><li><strong>4.1.</strong> Clique em “Selecionar Planilha” e envie o arquivo.</li><li><strong>4.2.</strong> Aguarde o carregamento (pode levar de 3 a 7 minutinhos).</li></ul></div></div>
+                            <div class="flex items-start gap-3 bg-black p-4 rounded border border-gray-700"><div class="bg-[#4ADE80] text-black w-6 h-6 rounded flex items-center justify-center font-bold text-xs mt-0.5">5</div><div><strong class="text-[#4ADE80] block">Atualize a página e vá para “Revisar Relatório” (Passo 3):</strong><ul class="space-y-1 mt-1 text-sm text-gray-400"><li><strong>5.1.</strong> Verifique se todos os CPFs estão corretos e prontos para liberação.</li><li><strong>5.2.</strong> Clique em “Aprovar Relatório” para finalizar!</li></ul></div></div>
+                        </div>
+                        <p class="text-gray-300 text-sm mb-4">Após essa aprovação, seus colaboradores já estarão elegíveis ao benefício, prontos para acessar o aplicativo, ativar o plano e começar a usar!</p>
+                        <div class="p-4 bg-yellow-900/20 border border-yellow-600/50 rounded-lg text-yellow-100 text-sm flex gap-3 items-start"><i data-lucide="bell" class="w-5 h-5 flex-shrink-0 text-yellow-500"></i><p><strong>Ponto de Ouro:</strong> Sempre que houver admissões ou desligamentos, é obrigatório subir novamente a base COMPLETA, com todos os colaboradores elegíveis, e não apenas os novos. Mantenha a base sempre atualizada!</p></div>
+                    </div>
+                </div>
+                <div id="subtab-desligar" class="subtab-content hidden space-y-4">
+                    <p class="text-gray-300 mb-4">Para manter sua base sempre atualizada, o processo de exclusão depende de uma verificação simples: o colaborador já tinha cadastro no app ou não?</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-[#1F1F1F] p-5 rounded-lg border border-gray-700"><h4 class="font-bold text-[#4ADE80] mb-3 flex items-center gap-2"><i data-lucide="check-circle" class="w-5 h-5"></i> O colaborador já tinha cadastro no app</h4><p class="text-sm text-gray-400 mb-3">Se ele chegou a se cadastrar, ele aparecerá na listagem da aba <strong>Beneficiários</strong>. O desligamento é manual:</p><ol class="list-decimal list-inside text-sm text-gray-300 space-y-2 mb-4"><li>Acesse a aba <strong>Beneficiários</strong>.</li><li>Encontre o nome do colaborador.</li><li>Clique nos três pontinhos <strong>(...)</strong> ao lado do nome.</li><li>Selecione a opção <strong>desligar</strong>.</li></ol><div class="bg-black/30 p-3 rounded text-xs text-gray-400"><strong>Pronto!</strong> O cancelamento será agendado. O colaborador usa até o final do ciclo (se tiver plano ativo) e depois não renova mais.</div></div>
+                        <div class="bg-[#1F1F1F] p-5 rounded-lg border border-gray-700"><h4 class="font-bold text-[#4ADE80] mb-3 flex items-center gap-2"><i data-lucide="alert-circle" class="w-5 h-5"></i> E caso ele não apareça na lista?</h4><p class="text-sm text-gray-400 mb-3">Se você procurou em Beneficiários e não achou, ele <strong>nunca ativou o cadastro</strong>. A única forma de remover a elegibilidade é atualizando a planilha:</p><ol class="list-decimal list-inside text-sm text-gray-300 space-y-2 mb-4"><li>Pegue sua planilha de colaboradores elegíveis.</li><li><strong>Exclua a linha/CPF</strong> do colaborador desligado.</li><li>Suba essa nova planilha atualizada no portal.</li></ol><div class="bg-black/30 p-3 rounded text-xs text-gray-400">O sistema entenderá que, como o CPF dele não consta mais no arquivo enviado, ele não é mais elegível. 📂👋</div></div>
+                    </div>
+                </div>
+                <div id="subtab-cnpj" class="subtab-content hidden space-y-4">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg border-l-4 border-red-500">
+                        <h3 class="text-xl font-bold text-white mb-2">Erro: "CNPJ não pertence ao grupo"</h3>
+                        <p class="text-gray-300 mb-4">Pode se tranquilizar, isso faz parte do nosso processo padrão! 😉</p>
+                        <p class="text-sm text-gray-400 mb-4">Como sua empresa não realiza o pagamento direto para a TotalPass e não utiliza o desconto em folha, <strong>não é necessário cadastrar múltiplos CNPJs na plataforma</strong>. Neste modelo, nós centralizamos tudo para facilitar: todas as vidas são importadas sob um único CNPJ principal.</p>
+                        <div class="bg-black/30 p-4 rounded-lg border border-gray-700 mb-4"><strong class="text-[#4ADE80] block mb-2 flex items-center gap-2"><i data-lucide="lightbulb" class="w-4 h-4"></i> O que você precisa saber:</strong><ul class="space-y-2 text-sm text-gray-300"><li class="flex gap-2 items-start"><span class="text-lg">🏢</span><span>Mesmo que o faturamento com o parceiro seja dividido internamente por filiais, isso <strong>não impacta o acesso</strong>. Se o colaborador está na base principal, ele acessa normalmente.</span></li><li class="flex gap-2 items-start"><span class="text-lg">🤝</span><span>O cadastro no app é apenas para o benefício e <strong>não gera vínculo empregatício</strong>.</span></li></ul></div>
+                        <div class="border-t border-gray-700 pt-4 mb-4"><h4 class="font-bold text-white mb-2">Precisa adicionar outro CNPJ mesmo assim?</h4><p class="text-sm text-gray-400 mb-2">Se for realmente indispensável para a sua gestão:</p><ol class="list-decimal list-inside text-sm text-gray-400 space-y-1"><li>Solicite a inclusão diretamente ao <strong>parceiro</strong>.</li><li>O parceiro entrará em contato com a gente formalizando o pedido com o termo de adesão atualizado.</li></ol></div>
+                        <div class="p-3 bg-yellow-900/20 border border-yellow-600/50 rounded text-yellow-100 text-xs flex gap-2"><i data-lucide="alert-triangle" class="w-4 h-4 flex-shrink-0"></i><p><strong>Atenção:</strong> Caso sua empresa decida ativar a cobrança via <strong>desconto em folha</strong> no futuro, aí o cenário muda! Nesse caso, chame nosso time de suporte para novas orientações.</p></div>
+                    </div>
+                </div>
+                <div id="subtab-nao-localizado" class="subtab-content hidden space-y-4">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg border-l-4 border-blue-500">
+                        <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2"><i data-lucide="search-x" class="w-6 h-6"></i> Colaborador não localizado?</h3>
+                        <p class="text-gray-300 mb-4">Caso subiu a sua base e não está localizando os seus colaboradores na aba <strong>Beneficiários</strong>, pode se tranquilizar! É o procedimento padrão e vou te explicar o motivo.</p>
+                        <div class="bg-black/30 p-4 rounded-lg border border-gray-700"><strong class="text-[#4ADE80] block mb-2 flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4"></i> Por que isso acontece? (LGPD)</strong><p class="text-sm text-gray-300 mb-3">Antes dos colaboradores finalizarem o cadastro e ativarem o plano no aplicativo, você <strong>não verá o nome deles aparecendo na aba "Beneficiários"</strong>.</p><p class="text-sm text-gray-400">Isso acontece porque protegemos a informação pessoal e garantimos a segurança no tratamento dos dados, de acordo com a <strong>LGPD</strong>.</p></div>
+                        <div class="mt-4 p-3 bg-blue-900/20 border border-blue-600/30 rounded text-blue-100 text-sm flex gap-2"><i data-lucide="info" class="w-4 h-4 flex-shrink-0 mt-0.5"></i><p>Assim que eles se cadastrarem no app e ativarem o plano, você conseguirá acompanhar tudo (nome, plano, status) diretamente na aba <strong>Beneficiários</strong>.</p></div>
+                        <div class="mt-4"><img src="Screenshot_2.png" alt="Exemplo Colaborador não localizado" class="rounded-lg border border-gray-600 shadow-md w-full max-w-2xl h-auto" onerror="this.style.display='none'"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Dependentes -->
+            <div id="dependentes" class="tab-content space-y-6">
+                <!-- (Conteúdo mantido conforme versão anterior) -->
+                <div class="border-b border-gray-800 pb-4 mb-4 flex items-center gap-3">
+                    <i data-lucide="heart-handshake" class="text-[#4ADE80] w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold text-[#4ADE80]">Dependentes</h2>
+                </div>
+                <p class="text-gray-400 text-sm mb-4">Escolha abaixo o tema que corresponde à sua dúvida e clique para ver a explicação completa. Preparei tudo para facilitar seu dia a dia! 👇</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button onclick="showSubTab('dep-cadastro')" class="subtab-btn bg-[#4ADE80] text-black px-4 py-2 rounded-full text-sm font-bold">Cadastrar dependentes</button>
+                    <button onclick="showSubTab('dep-custo')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Tem custo? Desconta da base?</button>
+                    <button onclick="showSubTab('dep-planos')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Planos/Pagamentos</button>
+                </div>
+                <div id="subtab-dep-cadastro" class="subtab-content space-y-8">
+                    <div class="bg-gradient-to-r from-[#1F1F1F] to-[#252525] p-6 rounded-lg border border-gray-700 shadow-md">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-[#4ADE80] p-3 rounded-full text-black"><i data-lucide="smile-plus" class="w-6 h-6"></i></div>
+                            <div><h3 class="text-xl font-bold text-white">Autonomia Total do Colaborador! 🙌</h3><p class="text-gray-300 mt-2">Ótima notícia para o RH: esse processo é 100% autonomia do colaborador! Vocês não precisam se preocupar com inclusões manuais ou gestão operacional disso.</p><p class="text-gray-400 mt-2 text-sm">Cada titular tem direito a adicionar até <strong>3 dependentes</strong>.</p></div>
+                        </div>
+                    </div>
+                    <div class="bg-[#1F1F1F] p-5 rounded-lg border border-gray-700">
+                        <h4 class="font-bold text-[#4ADE80] mb-3 flex items-center gap-2"><i data-lucide="smartphone" class="w-5 h-5"></i> Como funciona o cadastro:</h4>
+                        <ol class="space-y-4 text-sm text-gray-300"><li class="flex gap-3"><span class="bg-[#4ADE80] text-black w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">1</span><div><strong class="text-white block">O Titular convida:</strong><span>No próprio aplicativo, o colaborador vai acessar o seu app, ir em <strong>Minha Conta > Meus Dependentes</strong>, insere o CPF e o e-mail da pessoa e envia o convite.</span></div></li><li class="flex gap-3"><span class="bg-[#4ADE80] text-black w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">2</span><div><strong class="text-white block">A pessoa convidada aceita:</strong><span>Baixa o app da TotalPass, faz o login com o CPF informado e finaliza o próprio cadastro, que já estará vinculado ao titular. Pronto, é só escolher o plano e ativar!</span></div></li></ol>
+                    </div>
+                    <div class="bg-[#1F1F1F] p-5 rounded-lg border border-gray-700">
+                        <h4 class="font-bold text-white mb-2 flex items-center gap-2"><i data-lucide="users" class="w-5 h-5 text-[#4ADE80]"></i> Quem pode ser dependente? 🤔</h4>
+                        <p class="text-gray-300 text-sm">A regra é super flexível! Não é necessário ter vínculo de parentesco. O colaborador pode adicionar amigos, vizinhos, primos, namorados(as)...</p>
+                        <p class="text-gray-400 text-sm mt-2"><strong>Única regra obrigatória:</strong> tanto o titular quanto o dependente devem ter <strong>16 anos ou mais</strong>.</p>
+                    </div>
+                </div>
+                <div id="subtab-dep-custo" class="subtab-content hidden space-y-6">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg border-l-4 border-green-500">
+                        <h3 class="text-xl font-bold text-white mb-4">Os dependentes descontam na base de vidas da empresa?</h3>
+                        <div class="flex items-center gap-2 mb-2"><span class="text-2xl">🙅‍♂️</span><strong class="text-[#4ADE80] text-lg">Boa notícia: Não!</strong></div>
+                        <p class="text-gray-300 text-sm mb-2">Pode se tranquilizar, pois a quantidade de vidas estipulada no contrato da empresa contabiliza <strong>apenas os colaboradores (titulares)</strong>.</p>
+                        <p class="text-gray-400 text-sm">Os dependentes são um benefício adicional e <strong>não consomem</strong> as vagas/licenças que a empresa contratou. Ou seja, o colaborador pode adicionar a família sem medo de estourar o limite da empresa!</p>
+                    </div>
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg border-l-4 border-blue-500">
+                        <h3 class="text-xl font-bold text-white mb-4">A empresa terá algum custo com os dependentes?</h3>
+                        <div class="flex items-center gap-2 mb-2"><span class="text-2xl">🚫💰</span><strong class="text-[#4ADE80] text-lg">A resposta é a melhor possível: Não! Zero custo.</strong></div>
+                        <p class="text-gray-300 text-sm mb-4">A empresa não paga nenhuma taxa, mensalidade ou valor adicional referente aos dependentes cadastrados. O custo financeiro dos planos dos dependentes é de inteira responsabilidade do usuário (via cartão de crédito no app).</p>
+                        <div class="grid grid-cols-2 gap-4 text-center"><div class="bg-black/30 p-3 rounded border border-gray-700"><strong class="text-white block text-sm">Vantagem</strong><span class="text-gray-400 text-xs">Cada titular pode incluir até 3 dependentes.</span></div><div class="bg-black/30 p-3 rounded border border-gray-700"><strong class="text-white block text-sm">Impacto no orçamento</strong><span class="text-gray-400 text-xs">Nenhum.</span></div></div>
+                        <p class="text-gray-300 text-sm mt-4 italic">Basicamente, vocês oferecem um super benefício para a família e amigos do colaborador, ajudando na retenção de talentos, sem gastar nem um centavo a mais por isso! 🚀</p>
+                    </div>
+                </div>
+                <div id="subtab-dep-planos" class="subtab-content hidden space-y-6">
+                    <div class="bg-[#1F1F1F] p-5 rounded-lg border border-gray-700">
+                        <h4 class="font-bold text-[#4ADE80] mb-3 flex items-center gap-2"><i data-lucide="lightbulb" class="w-5 h-5"></i> Liberdade total (Pagamentos e Planos)</h4>
+                        <ul class="space-y-4 text-sm text-gray-300"><li class="flex gap-3 items-start"><span class="text-lg">💳</span><div><strong class="text-white block">Pagamento Individual:</strong><span>O cadastro financeiro é separado! Tanto o titular quanto o dependente cadastram seus próprios cartões de crédito em seus respectivos aplicativos.</span></div></li><li class="flex gap-3 items-start"><span class="text-lg">🔓</span><div><strong class="text-white block">Planos Independentes:</strong><span>Não existe "amarra" entre os planos.</span><ul class="list-disc list-inside mt-2 text-gray-400 pl-2"><li>Exemplo: O titular pode ter o plano TP2 e o dependente escolher o TP1.</li><li>Exemplo: O titular pode não ter nenhum plano ativo e, ainda assim, o dependente pode contratar o TP3 e treinar normalmente.</li></ul></div></li></ul>
+                    </div>
+                    <div class="bg-[#1F1F1F] p-5 rounded-lg border border-gray-700">
+                        <h4 class="font-bold text-white mb-3">Tem diferença no valor do plano do dependente para o titular?</h4>
+                        <div class="flex items-center gap-2 mb-2"><span class="text-2xl">💰</span><span class="text-gray-300 text-sm">Sim, existe uma pequena diferença de tabela.</span></div>
+                        <p class="text-gray-400 text-sm mb-3">Para que o benefício seja sustentável e extensível à família/amigos, os planos dos dependentes possuem um acréscimo fixo de <strong>R$ 20,00</strong> em relação ao valor pago pelo titular.</p>
+                        <div class="bg-black/30 p-3 rounded text-xs text-gray-300 border-l-4 border-[#4ADE80]"><strong>Exemplo:</strong> Se o plano TP1+ custa R$ 89,90 para o titular, para o dependente ele custará R$ 109,90.</div>
+                        <p class="text-gray-500 text-xs mt-3">É importante deixar essa informação clara para o time, assim todos escolhem o plano ideal sabendo exatamente o valor final! 😉</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Desconto em Folha -->
+            <div id="desconto" class="tab-content space-y-6">
+                <!-- (Conteúdo mantido conforme versão anterior) -->
+                <div class="border-b border-gray-800 pb-4 mb-4 flex items-center gap-3">
+                    <i data-lucide="file-text" class="text-[#4ADE80] w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold text-[#4ADE80]">Desconto em Folha</h2>
+                </div>
+                <div class="bg-[#1F1F1F] p-6 rounded-lg border-l-4 border-[#4ADE80] shadow-lg mb-6">
+                    <h3 class="text-xl font-bold text-white mb-2">Quer facilidade no pagamento? Ative agora! 🚀</h3>
+                    <p class="text-gray-300 mb-4">Para oferecer mais facilidade para o time pagando via folha, basta formalizar a solicitação ao nosso suporte via e-mail. A ativação é feita de imediato!</p>
+                    <div class="bg-black/40 p-3 rounded flex items-center gap-3"><div class="bg-[#4ADE80] p-2 rounded-full text-black"><i data-lucide="mail" class="w-4 h-4"></i></div><span class="text-sm text-white">Envie um e-mail para o nosso <strong>Suporte</strong> solicitando a ativação.</span></div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-[#1F1F1F] p-4 rounded-lg border border-gray-800 hover:border-gray-600 transition-colors"><h4 class="font-bold text-[#4ADE80] mb-2 flex items-center gap-2"><i data-lucide="credit-card" class="w-5 h-5"></i> Opção Híbrida</h4><p class="text-sm text-gray-300"><strong>O melhor dos dois mundos!</strong> 💡<br>Nós também permitimos a configuração de cobrança híbrida. Isso significa que o próprio colaborador decide, no momento da adesão, se prefere pagar via <strong>cartão de crédito</strong> ou <strong>desconto em folha</strong>.</p></div>
+                    <div class="bg-[#1F1F1F] p-4 rounded-lg border border-gray-800 hover:border-gray-600 transition-colors"><h4 class="font-bold text-[#4ADE80] mb-2 flex items-center gap-2"><i data-lucide="coins" class="w-5 h-5"></i> Faturamento (Coparticipação)</h4><p class="text-sm text-gray-300">Ao ativar o desconto em folha, passaremos a gerar um <strong>Boleto de Coparticipação</strong>. Esse boleto nada mais é do que o repasse do valor dos planos utilizados pelos colaboradores para a TotalPass.</p></div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4 mt-2">
+                    <div class="bg-[#1F1F1F] p-4 rounded border border-gray-700"><strong class="text-[#4ADE80] block mb-2"><i data-lucide="map-pin" class="inline w-4 h-4 mr-1"></i> Onde encontrar o Boleto?</strong><p class="text-sm text-gray-300">No Portal do RH, vá em: <strong>Faturas > Coparticipação</strong>.</p></div>
+                    <div class="bg-[#1F1F1F] p-4 rounded border border-gray-700"><strong class="text-[#4ADE80] block mb-2"><i data-lucide="calendar" class="inline w-4 h-4 mr-1"></i> Ciclo de Cobrança</strong><ul class="text-sm text-gray-400 space-y-1"><li>• <strong>Fechamento:</strong> Acontece todo dia 10 de cada mês.</li><li>• <strong>Disponibilidade:</strong> Aparece no Portal em até 3 dias úteis após o fechamento.</li><li>• <strong>Vencimento:</strong> Sempre 30 dias após o fechamento (Ex: fecha 10/10, vence 10/11).</li></ul></div>
+                </div>
+                <div class="bg-[#1F1F1F] p-5 rounded-lg border border-gray-700 mt-4">
+                    <h4 class="font-bold text-white mb-3 flex items-center gap-2"><i data-lucide="alert-triangle" class="text-yellow-500 w-5 h-5"></i> Regras Importantes</h4>
+                    <div class="grid md:grid-cols-2 gap-6"><div><strong class="text-white block text-sm mb-1">Exclusividade do Titular</strong><p class="text-xs text-gray-400">O desconto em folha é válido <strong>apenas para os colaboradores (titulares)</strong>. Os planos dos dependentes continuam sendo cobrados exclusivamente via cartão de crédito.</p></div><div><strong class="text-white block text-sm mb-1">Contestações</strong><p class="text-xs text-gray-400">Identificou alguma divergência? Qualquer apontamento deve ser enviado por e-mail. Se validado, o ajuste será considerado no <strong>próximo fechamento</strong>.</p></div></div>
+                </div>
+            </div>
+
+            <!-- 6. Faturas e Finanças -->
+            <div id="faturas" class="tab-content space-y-6">
+                <!-- (Conteúdo mantido conforme versão anterior) -->
+                <div class="border-b border-gray-800 pb-4 mb-4 flex items-center gap-3">
+                    <i data-lucide="dollar-sign" class="text-[#4ADE80] w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold text-[#4ADE80]">Faturas e Finanças</h2>
+                </div>
+                <p class="text-gray-400 text-sm mb-4">Escolha abaixo o tema que corresponde à sua dúvida e clique para ver a explicação completa. Preparei tudo para facilitar seu dia a dia! 👇</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button onclick="showSubTab('fat-faturas')" class="subtab-btn bg-[#4ADE80] text-black px-4 py-2 rounded-full text-sm font-bold">Faturas</button>
+                    <button onclick="showSubTab('fat-subsidio')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Subsídio (planos)</button>
+                </div>
+                <div id="subtab-fat-faturas" class="subtab-content space-y-6">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg border-l-4 border-green-500 shadow-lg">
+                        <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2"><i data-lucide="check-circle" class="w-6 h-6 text-green-500"></i> Não achou boletos? Está tudo certo!</h3>
+                        <p class="text-gray-300 text-sm mb-4">Se você procurou boletos de mensalidade no portal e não achou, fique tranquilo. Como o contrato da sua empresa é firmado através de um <strong>Canal Parceiro</strong>, a relação financeira principal não é direta com a TotalPass.</p>
+                        <div class="bg-black/30 p-4 rounded border border-gray-700 mb-4"><strong class="text-[#4ADE80] block mb-2 flex items-center gap-2"><i data-lucide="handshake" class="w-4 h-4"></i> Quem cobra é o Parceiro:</strong><p class="text-xs text-gray-400">Toda a parte contratual, pagamentos de mensalidade e emissão de Notas Fiscais é administrada diretamente pelo canal. Para solicitar boletos ou tirar dúvidas, contate seu ponto focal no parceiro.</p></div>
+                        <div class="bg-yellow-900/20 p-4 rounded border border-yellow-600/50"><strong class="text-yellow-500 block mb-2 flex items-center gap-2"><i data-lucide="alert-triangle" class="w-4 h-4"></i> A única exceção: Desconto em Folha</strong><p class="text-xs text-yellow-100 mb-2">Se sua empresa ativou a modalidade de Desconto em Folha, aí sim existe uma fatura no nosso portal!</p><ul class="list-disc list-inside text-xs text-yellow-100/80 space-y-1"><li>Nesse caso, geramos o <strong>Boleto de Coparticipação</strong> (referente ao uso dos colaboradores).</li><li>Você encontra em: <strong>Faturas > Coparticipação</strong>.</li></ul><p class="text-xs text-yellow-100 mt-2"><em>Dúvidas? Acesse a aba "Desconto em folha".</em></p></div>
+                        <p class="text-gray-400 text-xs mt-4 italic">Resumindo: Se não tem desconto em folha ativo, zero boletos da TotalPass para você se preocupar! 😉</p>
+                    </div>
+                </div>
+                <div id="subtab-fat-subsidio" class="subtab-content hidden space-y-6">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg border-l-4 border-[#4ADE80] shadow-lg">
+                        <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2"><i data-lucide="heart" class="w-6 h-6 text-[#4ADE80]"></i> A empresa pode subsidiar planos?</h3>
+                        <p class="text-gray-300 text-sm mb-4">Essa é uma das perguntas que mais amamos! 😍 Ficamos felizes com essa iniciativa, pois mostra que estamos conectados pelo mesmo propósito: fazer a humanidade viver mais e melhor! 💚</p>
+                        <div class="space-y-4">
+                            <div class="bg-black/30 p-4 rounded border border-gray-700"><strong class="text-white block mb-2">Como viabilizar:</strong><p class="text-xs text-gray-400 mb-2">Sim, é totalmente possível! Para isso, precisamos utilizar a modalidade de <strong>Desconto em Folha</strong>.</p><ol class="list-decimal list-inside text-xs text-gray-400 space-y-1"><li>Solicite ao nosso suporte a habilitação dessa forma de pagamento.</li><li>A partir daí, a empresa paga a fatura integral para a TotalPass e desconta do colaborador apenas a diferença (se houver).</li></ol></div>
+                            <div class="bg-black/30 p-4 rounded border border-gray-700"><strong class="text-white block mb-2 flex items-center gap-2"><i data-lucide="calculator" class="w-4 h-4 text-[#4ADE80]"></i> A matemática é simples:</strong><p class="text-xs text-gray-400 mb-2">A empresa define um valor fixo de subsídio. Se o colaborador escolher um plano mais caro, vocês descontam apenas o excedente.</p><div class="bg-[#1F1F1F] p-3 rounded border border-gray-600 mt-2"><strong class="text-[#4ADE80] text-xs block mb-1">Exemplo Prático:</strong><ul class="text-xs text-gray-300 space-y-1"><li>🎁 <strong>Subsídio da empresa:</strong> R$ 89,90</li><li>🏋️ <strong>Plano escolhido:</strong> R$ 109,90</li><li>📉 <strong>Desconto em folha:</strong> R$ 20,00 (Apenas a diferença).</li></ul></div></div>
+                        </div>
+                        <p class="text-gray-400 text-xs mt-4"><em>Dica: Para entender os detalhes operacionais (faturas, prazos), verifique a aba: <strong>Desconto em folha</strong>.</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Upgrade -->
+            <div id="upgrade" class="tab-content space-y-6">
+                <!-- (Conteúdo mantido conforme versão anterior) -->
+                <div class="border-b border-gray-800 pb-4 mb-4 flex items-center gap-3">
+                    <i data-lucide="trending-up" class="text-[#4ADE80] w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold text-[#4ADE80]">Upgrade e Downgrade de Vidas</h2>
+                </div>
+                <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg border-l-4 border-yellow-500">
+                    <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2"><i data-lucide="alert-triangle" class="text-yellow-500"></i> Limite de vidas atingido?</h3>
+                    <p class="text-gray-300 mb-4"><strong>Ops!</strong> Parece que sua empresa cresceu ou a adesão foi um sucesso total! 📈<br>Se você recebeu esse aviso, significa que o número máximo de colaboradores estipulado no seu contrato foi atingido.</p>
+                    <div class="bg-black/30 p-4 rounded-lg border border-gray-700 mb-4"><strong class="text-[#4ADE80] block mb-2 flex items-center gap-2"><i data-lucide="gift" class="w-4 h-4"></i> Você sabia da margem extra?</strong><p class="text-sm text-gray-300 mb-2">Nós já liberamos automaticamente uma <strong>margem de 10%</strong> além do contratado.</p><p class="text-xs text-gray-400 italic"><strong>Exemplo:</strong> Se você contratou 100 vidas, o sistema permite cadastrar até 110 colaboradores. Se o aviso apareceu, é porque essa "gordurinha" extra também já foi utilizada.</p></div>
+                    <div class="border-t border-gray-700 pt-4 mb-4"><h4 class="font-bold text-white mb-2 flex items-center gap-2"><i data-lucide="rocket" class="text-[#4ADE80] w-5 h-5"></i> Como solicitar o Upgrade (Aumento de Vidas):</h4><p class="text-sm text-gray-400 mb-2">Como o seu contrato é firmado através de um <strong>Canal Parceiro</strong> (e não diretamente com a TotalPass), o fluxo é o seguinte:</p><ol class="space-y-2 text-sm text-gray-300 list-none ml-1"><li class="flex gap-2"><span class="bg-[#4ADE80] text-black w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">1</span><span>Solicite o aumento de vidas diretamente ao <strong>Canal Parceiro</strong>.</span></li><li class="flex gap-2"><span class="bg-[#4ADE80] text-black w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">2</span><span>Eles formalizarão o pedido conosco.</span></li><li class="flex gap-2"><span class="bg-[#4ADE80] text-black w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">3</span><span>Assim que recebermos a ciência do parceiro, nós liberamos o novo limite no seu sistema.</span></li></ol></div>
+                    <div class="bg-[#1F1F1F] p-4 rounded border border-gray-700 mb-4"><strong class="text-white block mb-1 flex items-center gap-2"><i data-lucide="arrow-down-circle" class="text-[#4ADE80] w-4 h-4"></i> E para reduzir (Downgrade)?</strong><p class="text-sm text-gray-400">O processo é o mesmo! Caso precise diminuir a quantidade de vidas contratadas, alinhe diretamente com o parceiro.</p></div>
+                    <div class="p-3 bg-green-900/20 border border-green-600/50 rounded text-green-100 text-sm flex gap-2"><i data-lucide="dollar-sign" class="w-5 h-5 flex-shrink-0 mt-0.5"></i><div><strong class="block mb-1">Importante sobre o Financeiro:</strong><p class="text-xs opacity-90">Como vocês não realizam pagamentos diretos à TotalPass (o faturamento é via parceiro), qualquer ajuste de valores referente a esse aumento ou redução de vidas deve ser negociado e alinhado diretamente com o <strong>Canal Parceiro</strong>. Para nós, o ajuste é apenas sistêmico!</p></div></div>
+                </div>
+            </div>
+
+            <!-- 8. Colaboradores -->
+            <div id="colaboradores" class="tab-content space-y-6">
+                <!-- (Conteúdo mantido conforme versão anterior) -->
+                <div class="border-b border-gray-800 pb-4 mb-4 flex items-center gap-3">
+                    <i data-lucide="smartphone" class="text-[#4ADE80] w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold text-[#4ADE80]">Colaboradores (Aplicativo)</h2>
+                </div>
+                <p class="text-gray-400 text-sm mb-4">Escolha abaixo o tema que corresponde à sua dúvida e clique para ver a explicação completa. Preparei tudo para facilitar seu dia a dia! 👇</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button onclick="showSubTab('app-cadastro')" class="subtab-btn bg-[#4ADE80] text-black px-4 py-2 rounded-full text-sm font-bold">Cadastro no Aplicativo</button>
+                    <button onclick="showSubTab('app-migracao')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Migração de Vínculo</button>
+                    <button onclick="showSubTab('app-acesso')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Acesso nas Academias</button>
+                    <button onclick="showSubTab('app-checkin')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Check-In</button>
+                    <button onclick="showSubTab('app-ciclo')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Ciclo do Plano</button>
+                    <button onclick="showSubTab('app-erro')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Erro no Aplicativo</button>
+                </div>
+                <div id="subtab-app-cadastro" class="subtab-content space-y-6">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg border-l-4 border-[#4ADE80]">
+                        <h3 class="text-xl font-bold text-white mb-2">Cadastro no aplicativo</h3>
+                        <p class="text-gray-300 text-sm mb-4">Assim que você sobe a base no portal, o colaborador já está elegível, mas ele não fica sabendo sozinho. Por isso, a divulgação interna do benefício é fundamental e fica por conta do time de RH. É a hora de vocês brilharem no marketing!</p>
+                        <div class="bg-black/30 p-4 rounded border border-gray-700">
+                            <strong class="text-[#4ADE80] block mb-3 flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4"></i> Passo a passo para o cadastro:</strong>
+                            <ol class="list-decimal list-inside text-sm text-gray-300 space-y-2">
+                                <li>Baixar o app "TotalPass" na loja de aplicativos do celular.</li>
+                                <li>Abrir o app e digitar o CPF.</li>
+                                <li>Informar um e-mail (pode ser o pessoal ou o corporativo, o que preferirem).</li>
+                                <li>O app mostrará o nome da empresa. Basta confirmar o vínculo.</li>
+                                <li>Inserir o número de celular e realizar a verificação de segurança.</li>
+                                <li>Completar com endereço e data de nascimento.</li>
+                            </ol>
+                            <p class="text-[#4ADE80] font-bold text-sm mt-3">Pronto! Agora é só ir em Perfil/Minha Conta > Meus Planos, escolher o ideal, ativar e começar a treinar! 🏋️‍♀️</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="subtab-app-migracao" class="subtab-content hidden space-y-6">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold text-white mb-2">Migração de Vínculo</h3>
+                        <p class="text-gray-300 text-sm mb-4">O colaborador já possui cadastro vinculado a uma empresa antiga. Como fazer?</p>
+                        <p class="text-gray-400 text-sm mb-4">Isso é muito comum! Se ele já usava TotalPass no emprego anterior, ele não perde a conta, apenas precisa fazer a troca de vínculo. É bem simples, tá? Peça para ele seguir esses passos no próprio app:</p>
+                        <div class="bg-black/30 p-4 rounded border border-gray-700">
+                            <ol class="list-decimal list-inside text-sm text-gray-300 space-y-2">
+                                <li>Acessar o menu <strong>Perfil/Minha Conta</strong>.</li>
+                                <li>Selecionar a opção <strong>Vínculo da conta</strong>.</li>
+                                <li>Clicar em <strong>Remover vínculo</strong> e confirmar ("Sim, quero remover").</li>
+                                <li>Em seguida, selecionar <strong>Solicitar novo vínculo</strong>.</li>
+                                <li>Preencher as informações solicitadas para localizar a sua empresa atual.</li>
+                            </ol>
+                            <p class="text-gray-300 text-sm mt-3">Feito isso, o nosso time de SAC analisará a solicitação e poderá aprovar em até 48 horas úteis, após a aprovação basta seguir com a ativação de um plano e voltar a utilizar o benefício normalmente. 🔄✅</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="subtab-app-acesso" class="subtab-content hidden space-y-6">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold text-white mb-2">Acesso nas Academias</h3>
+                        <p class="text-gray-300 text-sm mb-4">Como o colaborador acessa as academias? Precisa fazer matrícula no local?</p>
+                        <p class="text-[#4ADE80] font-bold text-sm mb-4">Zero burocracia e zero taxas de matrícula! 🚫💸</p>
+                        <p class="text-gray-400 text-sm mb-4">O vínculo do colaborador é direto com a TotalPass. Isso significa liberdade total: ao ativar um plano, ele tem acesso liberado a todas as academias inclusas naquele plano.</p>
+                        <div class="mb-4">
+                            <strong class="text-white block mb-1">Flexibilidade total:</strong>
+                            <p class="text-sm text-gray-400">O colaborador pode treinar na academia "X" perto de casa hoje e na academia "Y" perto do trabalho amanhã. Sem fidelidade com a unidade física!</p>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded border border-gray-700 mb-4">
+                            <strong class="text-[#4ADE80] block mb-2 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Como funciona o acesso (Check-in):</strong>
+                            <p class="text-sm text-gray-300 mb-2">O segredo é a geolocalização. O acesso é liberado pelo app quando o aluno está próximo ao local:</p>
+                            <ul class="list-disc list-inside text-sm text-gray-300 space-y-1">
+                                <li>Quando o colaborador estiver a, pelo menos, <strong>200 metros</strong> do local, o app identifica a academia automaticamente na tela inicial.</li>
+                                <li>O botão de <strong>"Fazer Check-in"</strong> ficará habilitado (verde).</li>
+                                <li>Basta clicar no botão e informar a recepção da academia para a liberação do acesso. Pronto, treino liberado! 💪</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 bg-blue-900/20 border border-blue-600/30 rounded text-blue-100 text-sm flex gap-2">
+                            <i data-lucide="lightbulb" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>
+                            <p><strong>Dica Extra (Aba Mapa):</strong> Outro caminho é clicar na aba Mapas (menu inferior). Lá, o colaborador busca academias, filtra por modalidades e vê o que o plano cobre. Se ele estiver perto do local, o botão de check-in também ficará verde por lá.</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="subtab-app-checkin" class="subtab-content hidden space-y-6">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg border-l-4 border-yellow-500">
+                        <h3 class="text-xl font-bold text-white mb-2">Check-In</h3>
+                        <p class="text-gray-300 text-sm mb-4">Quantos Check-ins o colaborador pode fazer por dia? Posso combinar modalidades (ex: musculação + massagem)?</p>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-2xl">🥇</span>
+                            <strong class="text-[#4ADE80] text-lg">A regra de ouro é: 1 Check-in por dia.</strong>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-2">O benefício <strong>não é cumulativo</strong>. Isso significa que, ao utilizar o check-in do dia, seja para musculação, natação, massagem ou qualquer outra modalidade, o uso do dia foi consumido.</p>
+                        <p class="text-gray-400 text-sm">Portanto, não é possível realizar duas atividades em locais ou horários diferentes no mesmo dia (ex: treinar de manhã e fazer massagem à noite). O colaborador deve escolher qual atividade vai priorizar naquele dia.</p>
+                    </div>
+                </div>
+                <div id="subtab-app-ciclo" class="subtab-content hidden space-y-6">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold text-white mb-2">Ciclo do Plano</h3>
+                        <p class="text-gray-300 text-sm mb-4">Como funciona a renovação dos planos dos colaboradores? A cobrança é feita de quanto em quanto tempo?</p>
+                        <p class="text-gray-400 text-sm mb-4">O funcionamento é muito parecido com serviços de streaming que já usamos no dia a dia. Tudo funciona na base de <strong>ciclos de 30 dias</strong>. 🗓️</p>
+                        <div class="bg-black/30 p-4 rounded border border-gray-700 mb-4">
+                            <strong class="text-[#4ADE80] block mb-2">Como funciona na prática:</strong>
+                            <ul class="list-disc list-inside text-sm text-gray-300 space-y-1">
+                                <li>Assim que o colaborador escolhe o plano e confirma a adesão, inicia-se o primeiro ciclo de 30 dias.</li>
+                                <li>Durante esse período, ele tem direito a utilizar 1 check-in por dia (lembrando: não é acumulativo!).</li>
+                                <li>Ao final desse ciclo de 30 dias, a renovação acontece automaticamente. A cobrança é lançada no cartão de crédito cadastrado e um novo ciclo se inicia, garantindo que o treino não pare! 🔄💳</li>
+                            </ul>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6">Não é preciso entrar no app todo mês para "pagar o boleto" ou reativar o plano. É tudo automático para facilitar a rotina.</p>
+                        <div class="border-t border-gray-700 pt-4">
+                            <h4 class="font-bold text-white mb-2">Em caso de desligamento, o colaborador perde o acesso na hora?</h4>
+                            <p class="text-gray-400 text-sm mb-2">O bloqueio não é imediato para o uso, apenas para a renovação! Vamos entender como funciona:</p>
+                            <div class="bg-red-900/20 p-3 rounded border border-red-600/30 mb-3">
+                                <strong class="text-red-100 block mb-1">🛑 O que acontece no desligamento:</strong>
+                                <p class="text-xs text-red-200">Ao realizar a exclusão do colaborador da base, ele perde o vínculo com a empresa. Isso significa que a renovação automática do plano será cancelada e ele não poderá iniciar novos ciclos vinculado à sua empresa.</p>
+                            </div>
+                            <div class="bg-green-900/20 p-3 rounded border border-green-600/30">
+                                <strong class="text-green-100 block mb-1">🗓️ Mas e o plano que já está pago?</strong>
+                                <p class="text-xs text-green-200">Como o modelo de cobrança é pré-pago (por ciclos de 30 dias), o colaborador tem o direito de utilizar o plano até o final do ciclo vigente.</p>
+                                <p class="text-xs text-green-200 mt-2"><strong>Exemplo:</strong> Se o ciclo dele renovou no dia 05 e ele foi desligado no dia 10, ele poderá continuar treinando normalmente até o dia 04 do mês seguinte, pois esse período já foi pago. Após essa data, o plano é encerrado definitivamente e não haverá nova cobrança.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="subtab-app-erro" class="subtab-content hidden space-y-6">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg border-l-4 border-red-500">
+                        <h3 class="text-xl font-bold text-white mb-2">Erro no Aplicativo</h3>
+                        <p class="text-gray-300 text-sm mb-4">Meu colaborador não está conseguindo se cadastrar no aplicativo ou está com algum problema. Como resolvo?</p>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-2xl">🏐</span>
+                            <span class="text-gray-300 text-sm">Nesse caso, a bola passa para o nosso time de atendimento ao usuário (SAC)!</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Como o suporte do RH é focado na gestão administrativa da empresa, nós <strong>não temos acesso</strong> às ferramentas necessárias para corrigir problemas técnicos do perfil individual do aluno (como dados de cartão de crédito, biometria facial ou bugs no app).</p>
+                        <div class="p-3 bg-blue-900/20 border border-blue-600/30 rounded text-blue-100 text-sm flex gap-2 mb-4">
+                            <i data-lucide="megaphone" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong>O que orientar ao colaborador:</strong>
+                                <p class="text-xs mt-1">Peça para que ele envie um e-mail diretamente para o nosso time especializado. Eles possuem o acesso ao sistema para investigar e resolver.</p>
+                                <p class="text-xs mt-1 font-bold">📧 E-mail do SAC: <a href="mailto:sac@totalpass.com.br" class="underline">sac@totalpass.com.br</a></p>
+                            </div>
+                        </div>
+                        <div class="bg-yellow-900/20 p-4 rounded border border-yellow-600/50">
+                            <strong class="text-yellow-500 block mb-2 flex items-center gap-2"><i data-lucide="alert-triangle" class="w-4 h-4"></i> Pontos de Atenção:</strong>
+                            <ul class="list-disc list-inside text-xs text-yellow-100/80 space-y-1">
+                                <li><strong>Autonomia:</strong> Por medidas de segurança e validação de documentos, a solicitação deve ser aberta pelo próprio usuário. O RH não consegue abrir chamados técnicos em nome do colaborador.</li>
+                                <li><strong>Prazo (SLA):</strong> O tempo de resposta do nosso time é de até 72 horas úteis.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. Parceiros -->
+            <div id="parceiros" class="tab-content space-y-8">
+                <div class="border-b border-gray-800 pb-4 mb-4 flex items-center gap-3">
+                    <i data-lucide="wifi" class="text-[#4ADE80] w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold text-[#4ADE80]">Parceiros e Planos Digitais</h2>
+                </div>
+                <p class="text-gray-400 text-sm mb-4">Escolha abaixo o tema que corresponde à sua dúvida e clique para ver a explicação completa. Preparei tudo para facilitar seu dia a dia! 👇</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button onclick="showSubTab('parc-consmart')" class="subtab-btn bg-[#4ADE80] text-black px-4 py-2 rounded-full text-sm font-bold">Conexa Saúde / Smart Fit Coach</button>
+                    <button onclick="showSubTab('parc-starbem')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Starbem</button>
+                    <button onclick="showSubTab('parc-tpfree')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Plano TP Free</button>
+                    <button onclick="showSubTab('parc-online')" class="subtab-btn bg-[#1F1F1F] text-gray-400 border border-gray-700 px-4 py-2 rounded-full text-sm font-bold hover:text-white">Parceiros Online</button>
+                </div>
+                <div id="subtab-parc-consmart" class="subtab-content space-y-6">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold text-white mb-2">Conexa Saúde e Smart Fit Coach</h3>
+                        <p class="text-gray-300 text-sm mb-4">As sessões são renovadas todo mês? <strong>Sim!</strong> 🔄 Todo mês suas sessões são renovadas automaticamente. É a oportunidade perfeita para manter a mente e o corpo em dia com constância.</p>
+                        <div class="p-3 bg-yellow-900/20 border border-yellow-600/50 rounded text-yellow-100 text-sm flex gap-2 mb-4">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>
+                            <p><strong>Regra de Ouro:</strong> As sessões não são cumulativas. Ou seja, se você não utilizar suas consultas naquele mês, elas não acumulam para o mês seguinte. Então, aproveite para usar tudo dentro do período!</p>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded border border-gray-700 mb-4">
+                            <strong class="text-[#4ADE80] block mb-3">Quantas sessões tenho direito?</strong>
+                            <div class="space-y-3">
+                                <div class="p-2 border-b border-gray-800 last:border-0"><strong class="text-white block text-sm">Plano TP2:</strong><ul class="text-xs text-gray-400 ml-4 list-disc"><li>2 consultas no Conexa Saúde 🧠</li><li>1 consulta no Smart Fit Coach 💪</li></ul></div>
+                                <div class="p-2 border-b border-gray-800 last:border-0"><strong class="text-white block text-sm">Plano TP3:</strong><ul class="text-xs text-gray-400 ml-4 list-disc"><li>2 consultas no Conexa Saúde 🧠</li><li>2 consultas no Smart Fit Coach 💪</li></ul></div>
+                                <div class="p-2 border-b border-gray-800 last:border-0"><strong class="text-white block text-sm">Plano TP4 em diante:</strong><ul class="text-xs text-gray-400 ml-4 list-disc"><li>4 consultas no Conexa Saúde 🧠</li><li>2 consultas no Smart Fit Coach 💪</li></ul></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#1F1F1F] p-4 rounded border border-gray-700">
+                            <strong class="text-[#4ADE80] block mb-2"><i data-lucide="smartphone" class="w-4 h-4 inline mr-1"></i> Como acessar:</strong>
+                            <ol class="list-decimal list-inside text-sm text-gray-300 space-y-1">
+                                <li>Abra o app da TotalPass.</li>
+                                <li>No menu inferior, toque na aba <strong>Parceiros</strong>.</li>
+                                <li>Escolha o serviço desejado.</li>
+                                <li>Você será direcionado para a plataforma do parceiro para agendar.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <div id="subtab-parc-starbem" class="subtab-content hidden space-y-6">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg border-l-4 border-purple-500">
+                        <h3 class="text-xl font-bold text-white mb-2">Starbem</h3>
+                        <p class="text-gray-300 text-sm mb-4">O Star Bem é a mais nova adição ao time da TotalPass! ✨</p>
+                        <p class="text-gray-400 text-sm mb-4">Por ser uma parceria super recente, neste momento, ele ainda não está habilitado tecnicamente para contratos intermediados por <strong>Canais Parceiros</strong> (que é o modelo da sua empresa). Mas não se preocupe! Avisaremos assim que estiver disponível.</p>
+                        <div class="bg-black/30 p-4 rounded border border-gray-700">
+                            <strong class="text-[#4ADE80] block mb-2 flex items-center gap-2"><i data-lucide="lightbulb" class="w-4 h-4"></i> Você continua super coberto!</strong>
+                            <p class="text-sm text-gray-300 mb-2">Mesmo sem o Star Bem agora, o cuidado com a saúde mental e nutricional do seu time está garantido com outros gigantes:</p>
+                            <ul class="list-disc list-inside text-sm text-gray-300 ml-2"><li>🧠 Psicoterapia: Utilize o <strong>Conexa Saúde</strong>.</li><li>🍎 Saúde Nutricional: Utilize o <strong>Total Nutri</strong>.</li></ul>
+                        </div>
+                    </div>
+                </div>
+                <div id="subtab-parc-tpfree" class="subtab-content hidden space-y-6">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold text-white mb-2">Plano TP Free</h3>
+                        <p class="text-gray-300 text-sm mb-4">Como funciona? Tem custo? <strong>O nome já diz tudo: Custo Zero! 💸</strong></p>
+                        <p class="text-gray-400 text-sm mb-4">O plano TP Free é totalmente gratuito tanto para a empresa quanto para o colaborador. É a nossa maneira de garantir que todos tenham acesso ao bem-estar.</p>
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div class="bg-black/30 p-4 rounded border border-gray-700"><strong class="text-[#4ADE80] block mb-2">📱 O que ele oferece?</strong><p class="text-xs text-gray-400 mb-2">Passaporte completo para o mundo digital (sem academias físicas):</p><ul class="text-xs text-gray-300 list-disc list-inside space-y-1"><li>🔥 Queima Diária (Treinos em casa)</li><li>🧘 Zen App (Meditação e foco)</li><li>🥗 Total Nutri (Nutrição)</li><li>🏋️ Total Play (Conteúdos exclusivos)</li><li>🧠 Posit App (Meditação e foco)</li></ul></div>
+                            <div class="bg-black/30 p-4 rounded border border-gray-700"><strong class="text-[#4ADE80] block mb-2">💳 Como ativar (Atenção!):</strong><p class="text-xs text-gray-300 mb-2">Para ativar, o sistema solicitará o cadastro de um cartão de crédito.</p><div class="bg-green-900/20 p-2 rounded text-green-100 text-xs font-bold mb-2">Pode avisar o time: Nenhum valor será debitado!</div><p class="text-xs text-gray-400">É apenas uma validação de segurança para garantir que é o próprio usuário ativando a conta.</p></div>
+                        </div>
+                        <div class="p-3 bg-blue-900/20 border border-blue-600/30 rounded text-blue-100 text-sm flex gap-2"><i data-lucide="users" class="w-4 h-4 flex-shrink-0 mt-0.5"></i><p><strong>Regra para Dependentes:</strong> O plano TP Free é exclusivo para colaboradores (titulares). Dependentes precisam aderir a partir do plano TP GO (pagos).</p></div>
+                    </div>
+                </div>
+                <div id="subtab-parc-online" class="subtab-content hidden space-y-6">
+                    <div class="bg-[#1F1F1F] p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold text-white mb-2">Parceiros Online</h3>
+                        <p class="text-gray-300 text-sm mb-4">O nosso ecossistema vai muito além das academias! 🌐 Nossos parceiros online são divididos em três pilares essenciais: Saúde Física, Saúde Mental e Saúde Nutricional.</p>
+                        <div class="bg-black/30 p-4 rounded border border-gray-700 mb-4"><strong class="text-[#4ADE80] block mb-2"><i data-lucide="smartphone" class="w-4 h-4 inline mr-1"></i> Como ativar e usar:</strong><ol class="list-decimal list-inside text-sm text-gray-300 space-y-1"><li>Garanta que você tenha um plano ativo.</li><li>No app da TotalPass, toque na aba <strong>Parceiros</strong>.</li><li>Selecione o parceiro que quer usar.</li><li>Você será direcionado para a plataforma do parceiro para finalizar o cadastro/login.</li></ol></div>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-[#1F1F1F] p-3 rounded border border-gray-700"><strong class="text-white block text-sm mb-2 border-b border-gray-600 pb-1">💪 Total Fit (Física)</strong><ul class="text-xs text-gray-400 space-y-2"><li><strong>Total Play:</strong> Conteúdos exclusivos. (TP Free)</li><li><strong>Queima Diária:</strong> Treinos em casa. (TP Free)</li><li><strong>Smart Fit Coach:</strong> Consultor online. (TP 2)</li></ul></div>
+                            <div class="bg-[#1F1F1F] p-3 rounded border border-gray-700"><strong class="text-white block text-sm mb-2 border-b border-gray-600 pb-1">🧠 Total Mind (Mental)</strong><ul class="text-xs text-gray-400 space-y-2"><li><strong>Zen App:</strong> Meditação e foco. (TP Free)</li><li><strong>Positiv App:</strong> Meditação e foco. (TP Free)</li><li><strong>Conexa Saúde:</strong> Psicologia online. (TP 2)</li></ul></div>
+                            <div class="bg-[#1F1F1F] p-3 rounded border border-gray-700"><strong class="text-white block text-sm mb-2 border-b border-gray-600 pb-1">🍎 Total Nutri (Nutricional)</strong><ul class="text-xs text-gray-400 space-y-2"><li><strong>Total Nutri:</strong> Cardápios e orientação alimentar. (TP Free)</li></ul></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. Suporte -->
+            <div id="suporte" class="tab-content space-y-8">
+                <!-- (Conteúdo mantido conforme versão anterior) -->
+                <div class="border-b border-gray-800 pb-4 mb-4 flex items-center gap-3">
+                    <i data-lucide="headset" class="text-[#4ADE80] w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold text-[#4ADE80]">Canais de Suporte</h2>
+                </div>
+                <p class="text-gray-300">Devido a grande demanda de empresas que atendemos, nós centralizamos o nosso atendimento somente via e-mail. Não realizamos atendimento via chat, telefone ou WhatsApp.</p>
+                <div class="space-y-4">
+                    <div class="bg-[#1F1F1F] p-4 rounded-lg flex items-center gap-4 border border-transparent hover:border-gray-700"><div class="p-3 rounded-full bg-blue-500/20 text-blue-400"><i data-lucide="briefcase"></i></div><div><h4 class="font-bold text-white">Dúvidas do RH</h4><p class="text-sm text-gray-400">Portal do RH, cadastro de colaboradores, dúvidas sobre o benefício, etc.</p><a href="mailto:customerservice@totalpass.com.br" class="text-[#4ADE80] text-sm hover:underline">customerservice@totalpass.com.br</a></div></div>
+                    <div class="bg-[#1F1F1F] p-4 rounded-lg flex items-center gap-4 border border-transparent hover:border-gray-700"><div class="p-3 rounded-full bg-purple-500/20 text-purple-400"><i data-lucide="user"></i></div><div><h4 class="font-bold text-white">Dúvidas do Colaborador (SAC)</h4><p class="text-sm text-gray-400">Problemas no cadastro no app, validação facial, erro no pagamento, check-in, etc.</p><a href="mailto:sac@totalpass.com.br" class="text-[#4ADE80] text-sm hover:underline">sac@totalpass.com.br</a></div></div>
+                    <div class="bg-[#1F1F1F] p-4 rounded-lg flex items-center gap-4 border border-transparent hover:border-gray-700"><div class="p-3 rounded-full bg-yellow-500/20 text-yellow-400"><i data-lucide="file-text"></i></div><div><h4 class="font-bold text-white">Assuntos contratuais e Financeiros</h4><p class="text-sm text-gray-400">Verificar diretamente com o seu ponto focal do canal parceiro.</p></div></div>
+                </div>
+                <div class="mt-6 bg-[#1F1F1F] p-5 rounded border-l-4 border-[#4ADE80] flex items-start gap-4">
+                    <div class="bg-black/40 p-3 rounded-full text-[#4ADE80]"><i data-lucide="megaphone"></i></div>
+                    <div>
+                        <h4 class="font-bold text-white mb-2">Como consigo Artes e Materiais de Divulgação?</h4>
+                        <p class="text-sm text-gray-300 mb-2">A comunicação é a alma do negócio (e do benefício também)! 📣🎨 Sabemos que um material visual bonito faz toda a diferença na hora de apresentar a novidade para os colaboradores.</p>
+                        <p class="text-sm text-gray-400 mb-2"><strong>Como solicitar:</strong> Basta enviar um e-mail para o nosso Suporte solicitando as Peças de Comunicação. Informe o que você precisa (ex: "gostaria da arte com a tabela de preços" ou "materiais de divulgação") e nosso time enviará os arquivos disponíveis para você disparar nos grupos, e-mail marketing ou imprimir para os murais.</p>
+                        <p class="text-sm text-[#4ADE80] font-bold">Vamos juntos fazer esse benefício bombar na sua empresa! 🚀</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+        <p>TotalPass © 2025. Material de Uso Interno e Apoio ao RH.</p>
+    </footer>
+
+    <script>
+        // Inicializa ícones
+        lucide.createIcons();
+
+        function openTab(tabId) {
+            // Esconde welcome e todas as tabs
+            document.getElementById('welcome-message').style.display = 'none';
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            
+            // Remove classe ativa de todos os botões
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-[#2A2A2A]', 'border-[#4ADE80]');
+                btn.classList.add('border-transparent');
+                const icon = btn.querySelector('i');
+                const text = btn.querySelector('span');
+                if(icon) icon.classList.remove('text-[#4ADE80]');
+                if(text) text.classList.remove('text-white');
+            });
+
+            // Mostra tab selecionada
+            document.getElementById(tabId).classList.add('active');
+
+            // Adiciona estilo ativo ao botão clicado (simplificado via event.currentTarget)
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.remove('border-transparent');
+            activeBtn.classList.add('bg-[#2A2A2A]', 'border-[#4ADE80]');
+            activeBtn.querySelector('i').classList.add('text-[#4ADE80]');
+            activeBtn.querySelector('span').classList.add('text-white');
+        }
+
+        // Lógica das Sub-abas de Cadastro e Faturas e Dependentes e Colaboradores e Parceiros
+        function showSubTab(subTabId) {
+            // Identifica qual grupo de sub-abas está ativo (baseado no prefixo do ID)
+            let wrapperId = "";
+            if (subTabId.startsWith("pa-")) wrapperId = "primeiro_acesso";
+            else if (subTabId.startsWith("prh-")) wrapperId = "portal_rh";
+            else if (subTabId.startsWith("dep-")) wrapperId = "dependentes";
+            else if (subTabId.startsWith("fat-")) wrapperId = "faturas";
+            else if (subTabId.startsWith("app-")) wrapperId = "colaboradores";
+            else if (subTabId.startsWith("parc-")) wrapperId = "parceiros";
+            else wrapperId = "cadastro"; // Default/Fallback for cadastro subs
+
+            // Dentro da aba ativa, esconde todos os conteúdos de sub-aba
+            const activeTab = document.getElementById(wrapperId);
+            if(activeTab) {
+                activeTab.querySelectorAll('.subtab-content').forEach(el => el.classList.add('hidden'));
+                
+                // Remove estilo ativo de todos os botões de sub-aba dentro desta aba
+                activeTab.querySelectorAll('.subtab-btn').forEach(btn => {
+                    btn.classList.remove('bg-[#4ADE80]', 'text-black');
+                    btn.classList.add('bg-[#1F1F1F]', 'text-gray-400');
+                });
+            }
+
+            // Mostra o conteúdo selecionado
+            const content = document.getElementById('subtab-' + subTabId);
+            if(content) content.classList.remove('hidden');
+
+            // Ativa o botão clicado
+            const btn = event.currentTarget;
+            if(btn) {
+                btn.classList.remove('bg-[#1F1F1F]', 'text-gray-400');
+                btn.classList.add('bg-[#4ADE80]', 'text-black');
+            }
+        }
+    </script>
+</body>
+</html>
